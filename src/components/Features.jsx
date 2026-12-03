@@ -1,39 +1,40 @@
 import './Features.css'
+import Icon from './Icon'
 
 const Features = () => {
   const features = [
     {
-      icon: '🏆',
+      icon: 'rating',
       title: 'Earn Badges & Climb Leaderboards',
       description: 'Compete with other fans, challenge your friends, and earn badges for your concert attendances.',
       comingSoon: false
     },
     {
-      icon: '📊',
+      icon: 'stats',
       title: 'Data Insights',
       description: 'Get detailed stats on your concerts and festivals, plus personalized recommendations based on your music taste.',
       comingSoon: false
     },
     {
-      icon: '👥',
+      icon: 'friends',
       title: 'Social Features',
       description: 'Connect with friends, share concert experiences, and find new music together.',
       comingSoon: false
     },
     {
-      icon: '⭐',
+      icon: 'date',
       title: 'Personal History',
       description: 'Build your concert history, rate shows, and relive your favorite music memories.',
       comingSoon: false
     },
     {
-      icon: '🎯',
+      icon: 'location',
       title: 'Concert Recommendations',
       description: 'Discover shows you\'ll love based on your listening history and concert attendance patterns. Never miss artists you should see.',
       comingSoon: true
     },
     {
-      icon: '💎',
+      icon: 'festival',
       title: 'Premium Features',
       description: 'Unlock advanced analytics, exclusive badges, priority support, and early access to new features.',
       comingSoon: true
@@ -53,17 +54,16 @@ const Features = () => {
         </div>
 
         <div className="features-grid">
-          {features.map((feature, index) => (
+          {features.map((feature) => (
             <div
-              key={index}
+              key={feature.title}
               className={`feature-card ${feature.comingSoon ? 'coming-soon' : ''}`}
-              style={{ animationDelay: `${index * 60}ms` }}
             >
-              <div className="feature-icon">{feature.icon}</div>
+              <Icon name={feature.icon} className="feature-card__icon" />
               <h3 className="feature-title">{feature.title}</h3>
               <p className="feature-description">{feature.description}</p>
               {feature.comingSoon && (
-                <div className="coming-soon-badge">Coming Soon</div>
+                <div className="feature-card__badge">Coming Soon</div>
               )}
             </div>
           ))}

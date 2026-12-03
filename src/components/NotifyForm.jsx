@@ -3,21 +3,24 @@ import './NotifyForm.css'
 
 const NotifyForm = () => {
   const [email, setEmail] = useState('')
+  const [emailInvalid, setEmailInvalid] = useState(false)
   const [status, setStatus] = useState('idle') // idle, loading, success, error
   const [message, setMessage] = useState('')
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    
+
     // Basic email validation
     if (!email || !email.includes('@')) {
       setStatus('error')
+      setEmailInvalid(true)
       setMessage('Please enter a valid email address')
       return
     }
 
+    setEmailInvalid(false)
     setStatus('loading')
-    setMessage('')
+    setMessage('Submitting your request...')
 
     try {
       const response = await fetch('https://seenthem.azurewebsites.net/notified', {
@@ -32,7 +35,7 @@ const NotifyForm = () => {
 
       if (response.ok && data.success) {
         setStatus('success')
-        setMessage(data.message || '🎉 Thanks! We\'ll notify you when SeenThem launches.')
+        setMessage(data.message || 'Thanks! We\'ll notify you when SeenThem launches.')
         setEmail('')
       } else if (response.status === 429) {
         // Rate limit exceeded
@@ -42,16 +45,28 @@ const NotifyForm = () => {
       } else if (response.status === 400) {
         // Validation error
         setStatus('error')
+        setEmailInvalid(true)
         setMessage(data.message || 'Invalid email address format.')
       } else {
         // Other errors
         setStatus('error')
+        setEmailInvalid(false)
         setMessage(data.message || 'Something went wrong. Please try again.')
       }
     } catch (error) {
       setStatus('error')
+      setEmailInvalid(false)
       setMessage('Failed to submit. Please check your connection and try again.')
       console.error('Error submitting notification request:', error)
+    }
+  }
+
+  const handleEmailChange = (event) => {
+    setEmail(event.target.value)
+    setEmailInvalid(false)
+    if (status === 'error') {
+      setStatus('idle')
+      setMessage('')
     }
   }
 
@@ -59,15 +74,21 @@ const NotifyForm = () => {
     <div className="notify-form-wrapper">
       <form onSubmit={handleSubmit} className="notify-form">
         <div className="form-content">
-          <input
-            type="email"
-            placeholder="Enter your email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            disabled={status === 'loading' || status === 'success'}
-            className="notify-input"
-            required
-          />
+          <div className="notify-field">
+            <label htmlFor="notify-email" className="notify-label">Email address</label>
+            <input
+              id="notify-email"
+              type="email"
+              placeholder="Enter your email"
+              value={email}
+              onChange={handleEmailChange}
+              disabled={status === 'loading' || status === 'success'}
+              aria-invalid={emailInvalid}
+              aria-describedby={emailInvalid ? 'notify-email-message' : undefined}
+              className="notify-input"
+              required
+            />
+          </div>
           <button
             type="submit"
             disabled={status === 'loading' || status === 'success'}
@@ -77,7 +98,13 @@ const NotifyForm = () => {
           </button>
         </div>
         {message && (
-          <div className={`notify-message ${status}`}>
+          <div
+            id="notify-email-message"
+            className={`notify-message ${status}`}
+            role={status === 'error' ? 'alert' : 'status'}
+            aria-live={status === 'error' ? 'assertive' : 'polite'}
+            aria-atomic="true"
+          >
             {message}
           </div>
         )}

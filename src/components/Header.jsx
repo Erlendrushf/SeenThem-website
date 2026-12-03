@@ -1,12 +1,11 @@
-import { useState, useEffect } from 'react'
-import { useNavigate, useLocation, Link } from 'react-router-dom'
+import { useState, useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
 import './Header.css'
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const navigate = useNavigate()
-  const location = useLocation()
+  const menuButtonRef = useRef(null)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -17,58 +16,55 @@ const Header = () => {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const scrollToSection = (sectionId) => {
+  const closeMobileMenu = () => {
     setIsMobileMenuOpen(false)
-
-    // If not on the home page, navigate home then scroll
-    if (location.pathname !== '/') {
-      navigate('/')
-      // Wait for navigation to complete before scrolling
-      setTimeout(() => {
-        const element = document.getElementById(sectionId)
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' })
-        }
-      }, 100)
-      return
+    if (window.matchMedia('(max-width: 768px)').matches) {
+      menuButtonRef.current?.focus()
     }
+  }
 
-    const element = document.getElementById(sectionId)
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
+  const handleMenuKeyDown = (event) => {
+    if (event.key === 'Escape' && isMobileMenuOpen) {
+      closeMobileMenu()
     }
   }
 
   return (
     <header className={`header ${isScrolled ? 'scrolled' : ''}`}>
       <div className="container">
-        <nav className="nav">
+        <nav className="nav" aria-label="Main navigation" onKeyDown={handleMenuKeyDown}>
           <Link to="/" className="logo" style={{ textDecoration: 'none' }}>
             <span className="gradient-text">SeenThem</span>
           </Link>
 
           <button
+            ref={menuButtonRef}
             className="mobile-menu-toggle"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle menu"
+            aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="primary-navigation"
           >
             <span></span>
             <span></span>
             <span></span>
           </button>
 
-          <ul className={`nav-links ${isMobileMenuOpen ? 'active' : ''}`}>
+          <ul
+            id="primary-navigation"
+            className={`nav-links ${isMobileMenuOpen ? 'active' : ''}`}
+          >
             <li>
-              <a onClick={() => scrollToSection('home')}>Home</a>
+              <Link to="/#home" onClick={closeMobileMenu}>Home</Link>
             </li>
             <li>
-              <a onClick={() => scrollToSection('features')}>Features</a>
+              <Link to="/#features" onClick={closeMobileMenu}>Features</Link>
             </li>
             <li>
-              <a onClick={() => scrollToSection('about')}>About</a>
+              <Link to="/#about" onClick={closeMobileMenu}>About</Link>
             </li>
             <li>
-              <a onClick={() => scrollToSection('contact')}>Contact</a>
+              <Link to="/#contact" onClick={closeMobileMenu}>Contact</Link>
             </li>
           </ul>
         </nav>

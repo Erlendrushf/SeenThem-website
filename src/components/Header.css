@@ -6,13 +6,13 @@
   z-index: 1000;
   background: var(--surface-header-glass);
   backdrop-filter: blur(10px);
-  transition: all var(--duration-normal) var(--ease-default);
-  padding: 1rem 0;
+  transition: background-color var(--duration-normal) var(--ease-default);
+  padding: 8px 0;
+  border-bottom: var(--st-border-width) solid var(--st-border);
 }
 
 .header.scrolled {
   background: var(--surface-header-solid);
-  box-shadow: var(--elevation-1);
 }
 
 .nav {
@@ -22,9 +22,12 @@
 }
 
 .logo {
-  font-size: 1.75rem;
+  font-size: var(--font-size-xl);
   font-weight: 700;
   cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
 }
 
 .nav-links {
@@ -35,11 +38,16 @@
 }
 
 .nav-links li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
   color: var(--light-text);
   text-decoration: none;
   font-weight: 500;
-  transition: color var(--duration-fast) var(--ease-default);
-  cursor: pointer;
+  transition: color var(--duration-fast) var(--ease-default),
+    background-color var(--duration-fast) var(--ease-default);
 }
 
 .nav-links li a:not(.btn):hover {
@@ -53,20 +61,26 @@
 
 .mobile-menu-toggle {
   display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
   flex-direction: column;
   gap: 4px;
   background: none;
-  border: none;
+  border: var(--st-border-width) solid var(--st-border);
+  border-radius: var(--radius-md);
   cursor: pointer;
-  padding: 0.5rem;
+  padding: 8px;
 }
 
 .mobile-menu-toggle span {
   width: 25px;
-  height: 3px;
+  height: 2px;
   background: var(--light-text);
-  transition: all 0.3s ease;
-  border-radius: 2px;
+  transition: background-color var(--duration-fast) var(--ease-default);
+  border-radius: var(--radius-chip);
 }
 
 @media (max-width: 768px) {
@@ -81,17 +95,22 @@
     width: 100%;
     max-width: 300px;
     height: calc(100vh - 70px);
-    background: var(--st-surface-deepest);
+    background: var(--st-surface);
     flex-direction: column;
     align-items: flex-start;
-    padding: 2rem;
-    gap: 1.5rem;
-    transition: right var(--duration-normal) var(--ease-default);
-    box-shadow: -4px 0 20px var(--shadow-overlay);
+    padding: 24px;
+    gap: 8px;
+    border-left: var(--st-border-width) solid var(--st-border);
+    right: -100%;
+    visibility: hidden;
+    transition: right var(--duration-normal) var(--ease-default),
+      visibility 0s linear var(--duration-normal);
   }
 
   .nav-links.active {
     right: 0;
+    visibility: visible;
+    transition: right var(--duration-normal) var(--ease-default), visibility 0s;
   }
 
   .nav-links li {
@@ -99,7 +118,8 @@
   }
 
   .nav-links li a {
-    display: block;
-    padding: 0.5rem 0;
+    display: flex;
+    width: 100%;
+    padding: 8px 12px;
   }
 }

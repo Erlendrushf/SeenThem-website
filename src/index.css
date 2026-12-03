@@ -1,89 +1,65 @@
 :root {
-  /* Brand Identity (logo only) */
-  --deep-purple: #6B2C91;
-  --electric-blue: #00D4FF;
+  color-scheme: dark;
+  --st-background: #0b0809;
+  --st-foreground: #ffffff;
+  --st-accent: #ffb02e;
+  --st-accent-hover: #ffc15a;
+  --st-surface: #181311;
+  --st-border: #2e2421;
+  --st-text-inverse: var(--st-background);
+  --st-text-secondary: rgba(255, 255, 255, 0.76);
 
-  /* Surface Ramp — warm near-black (red-shifted) */
-  --st-surface-deepest: #060504;   /* Under fixed nav, footer */
-  --st-surface-base: #0B0809;      /* Page background */
-  --st-surface-card: #140A0C;      /* Cards (default) */
-  --st-surface-header: #181311;    /* Header / sticky top-bar tint */
-  --st-surface-raised: #241C19;    /* Pills, sheets, hover cards */
-  --st-surface-hero-wash: #2A1619; /* Brand-tinted wash for hero blocks */
-  --surface-glass-warm: rgba(36, 28, 25, 0.6);  /* st-surface-raised @ 60% — warm-tinted glass tiles */
-  --surface-glass-warm-dense: rgba(36, 28, 25, 0.8); /* st-surface-raised @ 80% — focused inputs */
-  --surface-header-glass: rgba(24, 19, 17, 0.8);   /* sticky header at top-of-page */
-  --surface-header-solid: rgba(24, 19, 17, 0.95);  /* sticky header after scroll */
-  --shadow-overlay: rgba(6, 5, 4, 0.7);            /* deepest surface @ 70% — drawer/overlay shadows */
+  --st-surface-deepest: var(--st-background);
+  --st-surface-base: var(--st-background);
+  --st-surface-card: var(--st-surface);
+  --st-surface-header: var(--st-surface);
+  --st-surface-raised: var(--st-surface);
+  --st-surface-hero-wash: var(--st-surface);
+  --surface-glass-warm: var(--st-surface);
+  --surface-glass-warm-dense: var(--st-surface);
+  --surface-header-glass: var(--st-surface);
+  --surface-header-solid: var(--st-surface);
+  --shadow-overlay: rgba(11, 8, 9, 0.92);
 
-  /* Legacy aliases (consumed by existing code) */
-  --dark-background: var(--st-surface-base);
-  --darker-background: var(--st-surface-deepest);
+  --dark-background: var(--st-background);
+  --darker-background: var(--st-background);
+  --st-amber: var(--st-accent);
+  --st-amber-bright: var(--st-accent-hover);
+  --light-text: var(--st-foreground);
+  --gray-text: var(--st-text-secondary);
+  --st-text-muted: var(--st-text-secondary);
+  --st-border-soft: var(--st-border);
 
-  /* Interactive Primary — amber */
-  --st-amber: #FFB02E;
-  --st-amber-bright: #FFC15A;
-  --st-text-inverse: #1A1212;
-
-  /* Brand-identity accent — crimson */
-  --st-crimson: #F5384E;
-
-  /* Stat-color system */
-  --st-stat-concerts: #FFB02E;   /* amber */
-  --st-stat-bands: #F5384E;      /* crimson */
-  --st-stat-venues: #B57BFF;     /* light purple */
-  --st-stat-festivals: #2DD4A7;  /* teal */
-  --st-stat-countries: #FF5C8A;  /* pink */
-  --st-stat-years: #FFB02E;     /* amber */
-
-  /* Text — warm grays */
-  --light-text: #FFFFFF;
-  --gray-text: #B0A6A3;
-  --st-text-muted: #8A807D;
-
-  /* Borders */
-  --st-border: #2E2421;
-  --st-border-soft: rgba(255, 255, 255, 0.08);
-
-  /* Elevation Glows */
-  --glow-amber: 0 10px 30px rgba(255, 176, 46, 0.35);
-  --glow-fab: 0 8px 24px rgba(255, 176, 46, 0.4);
-  --glow-active-card: 0 4px 16px rgba(255, 176, 46, 0.15);
-  --focus-ring-amber: 0 0 0 3px rgba(255, 176, 46, 0.15);
-  --elevation-1: 0 4px 12px rgba(245, 56, 78, 0.08);
-  --elevation-2: 0 8px 24px rgba(245, 56, 78, 0.12);
-  --glow-purple: 0 10px 30px rgba(107, 44, 145, 0.4);
-  --glow-blue: 0 10px 30px rgba(0, 212, 255, 0.3);
-
-  /* Motion */
   --duration-instant: 100ms;
   --duration-fast: 150ms;
   --duration-normal: 250ms;
   --duration-slow: 400ms;
-  --stagger-normal: 60ms;
-  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-default: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --focus-ring-amber: 0 0 0 2px var(--st-accent);
 
-  /* Spacing */
-  --spacing-xs: 0.5rem;
-  --spacing-sm: 1rem;
-  --spacing-md: 2rem;
-  --spacing-lg: 4rem;
-  --spacing-xl: 6rem;
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 32px;
+  --spacing-xl: 48px;
 
-  /* Typography */
-  --font-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
-  --font-size-sm: 0.875rem;   /* 14px — captions, meta, small labels */
-  --font-size-md: 1rem;       /* 16px — body default */
+  --font-primary: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
   --font-size-base: 16px;
-  --font-size-lg: 1.125rem;
-  --font-size-xl: 1.5rem;
-  --font-size-2xl: 2rem;
-  --font-size-3xl: 3rem;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 30px;
+  --font-size-4xl: 36px;
+  --font-size-5xl: 48px;
 
-  /* Border Radius */
-  --radius-sm: 8px;
+  --radius-sm: 4px;
   --radius-md: 12px;
   --radius-lg: 16px;
+  --radius-chip: 9999px;
+  --st-border-width: 1px;
+  --st-icon-size: 20px;
 }
 
 * {
@@ -92,12 +68,16 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: var(--font-primary);
   font-size: var(--font-size-base);
-  color: var(--light-text);
-  background-color: var(--dark-background);
-  line-height: 1.6;
+  color: var(--st-foreground);
+  background-color: var(--st-background);
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -107,7 +87,15 @@ body {
   min-height: 100vh;
 }
 
-/* Utility Classes */
+section[id] {
+  scroll-margin-top: 88px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--st-accent);
+  outline-offset: 3px;
+}
+
 .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -115,66 +103,66 @@ body {
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, var(--deep-purple) 0%, var(--electric-blue) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--st-foreground);
+  background: none;
+  -webkit-text-fill-color: currentColor;
 }
 
 .accent-text {
-  color: var(--st-amber);
+  color: var(--st-accent);
 }
 
 .btn {
-  display: inline-block;
-  padding: 1rem 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 24px;
   font-size: var(--font-size-lg);
   font-weight: 600;
   text-decoration: none;
   border-radius: var(--radius-md);
-  transition: all var(--duration-fast) var(--ease-default);
+  transition: background-color var(--duration-fast) var(--ease-default),
+    border-color var(--duration-fast) var(--ease-default),
+    color var(--duration-fast) var(--ease-default),
+    transform var(--duration-fast) var(--ease-default);
   cursor: pointer;
   border: none;
   font-family: inherit;
 }
 
 .btn-primary {
-  background: var(--st-amber);
+  background: var(--st-accent);
   color: var(--st-text-inverse);
 }
 
 .btn-primary:hover {
-  background: var(--st-amber-bright);
-  transform: translateY(-2px);
-  box-shadow: var(--glow-fab);
+  background: var(--st-accent-hover);
+  transform: translateY(-1px);
 }
 
 .btn-secondary {
   background: transparent;
-  color: var(--st-amber);
-  border: 2px solid var(--st-amber);
+  color: var(--st-accent);
+  border: var(--st-border-width) solid var(--st-accent);
 }
 
 .btn-secondary:hover {
-  background: var(--st-amber);
+  background: var(--st-accent);
   color: var(--st-text-inverse);
-  box-shadow: var(--glow-amber);
 }
 
-/* Scrollbar Styling */
-::-webkit-scrollbar {
-  width: 10px;
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
 
-::-webkit-scrollbar-track {
-  background: var(--st-surface-deepest);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--st-border);
-  border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--st-amber);
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
