@@ -1,22 +1,18 @@
 import './Hero.css'
 import NotifyForm from './NotifyForm'
+import Icon from './Icon'
 
 const Hero = () => {
   return (
     <section id="home" className="hero">
-      <div className="hero-background">
-        <div className="gradient-orb orb-1"></div>
-        <div className="gradient-orb orb-2"></div>
-      </div>
-      
       <div className="container">
         <div className="hero-content">
-          <div className="coming-soon-badge">
-            <span className="badge-pulse"></span>
+          <div className="hero__badge">
+            <span className="hero__badge-mark" aria-hidden="true"></span>
             Coming Soon to iOS
           </div>
           <h1 className="hero-title">
-            Never Forget a <span className="gradient-text">Concert</span> Again
+            Never Forget a <span className="accent-text">Concert</span> Again
           </h1>
           <p className="hero-subtitle">
             Track every show, compete with friends, and turn your concert memories into stats you'll 
@@ -33,15 +29,15 @@ const Hero = () => {
           
           <div className="hero-features">
             <div className="feature-item">
-              <span className="feature-icon">🎵</span>
+              <Icon name="concert" className="hero__feature-icon" />
               <span>Track Every Show</span>
             </div>
             <div className="feature-item">
-              <span className="feature-icon">📊</span>
+              <Icon name="stats" className="hero__feature-icon" />
               <span>Stats & Leaderboards</span>
             </div>
             <div className="feature-item">
-              <span className="feature-icon">🏆</span>
+              <Icon name="friends" className="hero__feature-icon" />
               <span>Compete With Friends</span>
             </div>
           </div>

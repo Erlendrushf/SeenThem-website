@@ -37,20 +37,20 @@
 .vision-card {
   padding: var(--spacing-lg);
   background: var(--st-surface-card);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--st-border);
-  transition: all var(--duration-normal) var(--ease-default);
+  border-radius: var(--radius-lg);
+  border: var(--st-border-width) solid var(--st-border);
+  transition: border-color var(--duration-normal) var(--ease-default);
 }
 
 .mission-card:hover,
 .vision-card:hover {
-  transform: translateY(-5px);
   border-color: var(--st-amber);
-  box-shadow: var(--glow-active-card);
 }
 
-.card-icon {
-  font-size: 3rem;
+.about__icon {
+  width: var(--st-icon-size);
+  height: var(--st-icon-size);
+  color: var(--st-accent);
   display: block;
   margin-bottom: var(--spacing-md);
 }
@@ -94,21 +94,13 @@
 .value-card {
   padding: var(--spacing-lg);
   background: var(--st-surface-card);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--st-border);
-  transition: all var(--duration-normal) var(--ease-default);
+  border-radius: var(--radius-lg);
+  border: var(--st-border-width) solid var(--st-border);
+  transition: border-color var(--duration-normal) var(--ease-default);
 }
 
 .value-card:hover {
-  background: var(--st-surface-raised);
   border-color: var(--st-amber);
-  transform: translateY(-3px);
-}
-
-.value-emoji {
-  font-size: 2.5rem;
-  display: block;
-  margin-bottom: var(--spacing-sm);
 }
 
 .value-card h4 {
@@ -130,7 +122,7 @@
   padding: var(--spacing-xl);
   background: var(--st-surface-card);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--st-border);
+  border: var(--st-border-width) solid var(--st-border);
   text-align: center;
   max-width: 900px;
   margin-left: auto;
@@ -141,10 +133,6 @@
   font-size: var(--font-size-2xl);
   color: var(--light-text);
   margin-bottom: var(--spacing-md);
-  background: linear-gradient(135deg, var(--st-crimson) 0%, var(--st-amber) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
 }
 
 .story-intro {
@@ -247,22 +235,14 @@
 .different-card {
   padding: var(--spacing-lg);
   background: var(--st-surface-card);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--st-border);
+  border-radius: var(--radius-lg);
+  border: var(--st-border-width) solid var(--st-border);
   text-align: center;
-  transition: all var(--duration-normal) var(--ease-default);
+  transition: border-color var(--duration-normal) var(--ease-default);
 }
 
 .different-card:hover {
-  background: var(--st-surface-raised);
-  border-color: var(--st-crimson);
-  transform: translateY(-5px);
-}
-
-.different-icon {
-  font-size: 3rem;
-  display: block;
-  margin-bottom: var(--spacing-md);
+  border-color: var(--st-amber);
 }
 
 .different-card p {
@@ -283,7 +263,7 @@
   padding: var(--spacing-xl);
   background: var(--st-surface-hero-wash);
   border-radius: var(--radius-lg);
-  border: 1px solid var(--st-border);
+  border: var(--st-border-width) solid var(--st-border);
   text-align: center;
 }
 
@@ -310,10 +290,7 @@
 }
 
 .cta-motto strong {
-  background: linear-gradient(135deg, var(--st-crimson) 0%, var(--st-amber) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--st-accent);
   font-weight: 700;
 }
 
@@ -361,12 +338,6 @@
   .different-title,
   .cta-title {
     font-size: var(--font-size-xl);
-  }
-
-  .card-icon,
-  .value-emoji,
-  .different-icon {
-    font-size: 2rem;
   }
 
   .conversation-box {

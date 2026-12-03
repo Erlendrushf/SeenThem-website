@@ -1,11 +1,11 @@
 .contact {
   padding: var(--spacing-xl) 0;
-  background: linear-gradient(180deg, var(--st-surface-deepest) 0%, var(--st-surface-base) 100%);
+  background: var(--st-background);
 }
 
 .social-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: var(--spacing-lg);
   margin-top: var(--spacing-xl);
   max-width: 1200px;
@@ -21,7 +21,7 @@
   text-align: center;
   padding: var(--spacing-lg);
   background: var(--st-surface-card);
-  border: 1px solid var(--st-border);
+  border: var(--st-border-width) solid var(--st-border);
   border-radius: var(--radius-lg);
   text-decoration: none;
   color: inherit;
@@ -29,41 +29,8 @@
   overflow: hidden;
 }
 
-.social-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(135deg, transparent 0%, rgba(255, 176, 46, 0.04) 100%);
-  opacity: 0;
-  transition: opacity var(--duration-normal) var(--ease-default);
-}
-
 .social-card:hover {
-  transform: translateY(-8px);
   border-color: var(--st-amber);
-  box-shadow: var(--glow-active-card);
-}
-
-.social-card:hover::before {
-  opacity: 1;
-}
-
-.social-card.twitter:hover {
-  border-color: #1DA1F2;
-  box-shadow: 0 15px 40px rgba(29, 161, 242, 0.2);
-}
-
-.social-card.instagram:hover {
-  border-color: #E4405F;
-  box-shadow: 0 15px 40px rgba(228, 64, 95, 0.2);
-}
-
-.social-card.discord:hover {
-  border-color: #5865F2;
-  box-shadow: 0 15px 40px rgba(88, 101, 242, 0.2);
 }
 
 .social-icon {
@@ -75,14 +42,13 @@
   width: 80px;
   height: 80px;
   margin-bottom: var(--spacing-md);
-  background: var(--st-surface-raised);
+  background: var(--st-surface);
   border-radius: 50%;
   transition: all var(--duration-normal) var(--ease-default);
 }
 
 .social-card:hover .social-icon {
-  transform: scale(1.1);
-  background: rgba(255, 176, 46, 0.1);
+  background: var(--st-background);
 }
 
 .social-card.twitter .social-icon svg {
@@ -134,18 +100,6 @@
 
 .social-card:hover .card-arrow {
   transform: translateX(5px);
-}
-
-.social-card.twitter:hover .card-arrow {
-  color: #1DA1F2;
-}
-
-.social-card.instagram:hover .card-arrow {
-  color: #E4405F;
-}
-
-.social-card.discord:hover .card-arrow {
-  color: #5865F2;
 }
 
 .contact-footer {

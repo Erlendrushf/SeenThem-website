@@ -110,19 +110,24 @@ const FAQ = () => {
 
         <div className="faq-list">
           {faqs.map((faq, index) => (
-            <div 
-              key={index} 
+            <div
+              key={index}
               className={`faq-item ${openIndex === index ? 'active' : ''}`}
             >
-              <button 
+              <button
                 className="faq-question"
                 onClick={() => toggleFAQ(index)}
                 aria-expanded={openIndex === index}
+                aria-controls={`faq-answer-${index}`}
               >
                 <span>{faq.question}</span>
-                <span className="faq-icon">{openIndex === index ? '−' : '+'}</span>
+                <span className="faq-icon" aria-hidden="true">{openIndex === index ? '−' : '+'}</span>
               </button>
-              <div className={`faq-answer ${openIndex === index ? 'show' : ''}`}>
+              <div
+                id={`faq-answer-${index}`}
+                className="faq-answer"
+                hidden={openIndex !== index}
+              >
                 <p>{faq.answer}</p>
               </div>
             </div>

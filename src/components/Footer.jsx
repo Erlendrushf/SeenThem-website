@@ -1,23 +1,8 @@
-import { Link, useNavigate, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import './Footer.css'
 
 const Footer = () => {
   const currentYear = new Date().getFullYear()
-  const navigate = useNavigate()
-  const location = useLocation()
-
-  const scrollToSection = (sectionId) => {
-    if (location.pathname !== '/') {
-      navigate('/')
-      setTimeout(() => {
-        const element = document.getElementById(sectionId)
-        if (element) element.scrollIntoView({ behavior: 'smooth' })
-      }, 100)
-      return
-    }
-    const element = document.getElementById(sectionId)
-    if (element) element.scrollIntoView({ behavior: 'smooth' })
-  }
 
   return (
     <footer className="footer">
@@ -33,10 +18,10 @@ const Footer = () => {
           <div className="footer-section">
             <h4>Quick Links</h4>
             <ul className="footer-links">
-              <li><a onClick={() => scrollToSection('home')} style={{ cursor: 'pointer' }}>Home</a></li>
-              <li><a onClick={() => scrollToSection('features')} style={{ cursor: 'pointer' }}>Features</a></li>
-              <li><a onClick={() => scrollToSection('about')} style={{ cursor: 'pointer' }}>About</a></li>
-              <li><a onClick={() => scrollToSection('contact')} style={{ cursor: 'pointer' }}>Contact</a></li>
+              <li><Link to="/#home">Home</Link></li>
+              <li><Link to="/#features">Features</Link></li>
+              <li><Link to="/#about">About</Link></li>
+              <li><Link to="/#contact">Contact</Link></li>
             </ul>
           </div>
 
@@ -74,7 +59,7 @@ const Footer = () => {
 
         <div className="footer-bottom">
           <p>&copy; {currentYear} SeenThem. All rights reserved.</p>
-          <p>Made with <span className="footer-heart">❤️</span> for music fans</p>
+          <p>Made with <span className="footer-heart" aria-hidden="true">♥</span> for music fans</p>
         </div>
       </div>
     </footer>

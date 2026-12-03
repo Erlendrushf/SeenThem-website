@@ -1,4 +1,5 @@
 import './About.css'
+import Icon from './Icon'
 
 const About = () => {
   return (
@@ -7,7 +8,7 @@ const About = () => {
         {/* Hero Story Section */}
         <div className="about-hero">
           <h2 className="section-title">
-            About <span className="gradient-text">SeenThem</span>
+            About <span className="accent-text">SeenThem</span>
           </h2>
           <p className="about-tagline">
             "Oh yeah, I've seen them live!" — but when? Where? With who?
@@ -23,7 +24,7 @@ const About = () => {
         {/* Mission & Vision Grid */}
         <div className="mission-vision-grid">
           <div className="mission-card">
-            <span className="card-icon">🎯</span>
+            <Icon name="concert" className="about__icon" />
             <h3>Our Mission</h3>
             <p>
               We help music lovers track every concert, compete with friends through stats and leaderboards, 
@@ -32,7 +33,7 @@ const About = () => {
             </p>
           </div>
           <div className="vision-card">
-            <span className="card-icon">✨</span>
+            <Icon name="friends" className="about__icon" />
             <h3>Our Vision</h3>
             <p>
               A world where live music memories are never lost and friendships are strengthened through 
@@ -47,7 +48,7 @@ const About = () => {
           <h3 className="values-title">Our Values</h3>
           <div className="values-grid">
             <div className="value-card">
-              <span className="value-emoji">🎵</span>
+              <Icon name="concert" className="about__icon" />
               <h4>Live Music Is Magic</h4>
               <p>
                 Concerts create irreplaceable memories. We exist to capture and celebrate those moments, 
@@ -55,7 +56,7 @@ const About = () => {
               </p>
             </div>
             <div className="value-card">
-              <span className="value-emoji">🤝</span>
+              <Icon name="friends" className="about__icon" />
               <h4>Better Together</h4>
               <p>
                 Music connects people. Our leaderboards create friendly competition, but our real goal is 
@@ -64,7 +65,7 @@ const About = () => {
               </p>
             </div>
             <div className="value-card">
-              <span className="value-emoji">⚡</span>
+              <Icon name="date" className="about__icon" />
               <h4>Effortlessly Simple</h4>
               <p>
                 Concert tracking should take 30 seconds, not 30 minutes. We make logging shows so easy 
@@ -72,7 +73,7 @@ const About = () => {
               </p>
             </div>
             <div className="value-card">
-              <span className="value-emoji">🏆</span>
+              <Icon name="rating" className="about__icon" />
               <h4>Celebrate Progress</h4>
               <p>
                 Whether you've been to 5 shows or 500, every concert counts. We celebrate the journey, 
@@ -80,7 +81,7 @@ const About = () => {
               </p>
             </div>
             <div className="value-card">
-              <span className="value-emoji">📊</span>
+              <Icon name="stats" className="about__icon" />
               <h4>Your Data, Your Story</h4>
               <p>
                 You own your concert history completely. Share it proudly, export it anytime, or keep it 
@@ -88,7 +89,7 @@ const About = () => {
               </p>
             </div>
             <div className="value-card">
-              <span className="value-emoji">🌍</span>
+              <Icon name="festival" className="about__icon" />
               <h4>Built by Concert-Goers</h4>
               <p>
                 We're music lovers first, developers second. Every feature is built to solve real problems 
@@ -142,15 +143,15 @@ const About = () => {
           <h3 className="different-title">What Makes Us Different</h3>
           <div className="different-grid">
             <div className="different-card">
-              <span className="different-icon">🎸</span>
+              <Icon name="concert" className="about__icon" />
               <p>We help you <strong>remember the shows that mattered</strong>, not just discover the next one.</p>
             </div>
             <div className="different-card">
-              <span className="different-icon">🤝</span>
+              <Icon name="friends" className="about__icon" />
               <p>Turn your concert history into <strong>friendly competition</strong> with stats and leaderboards.</p>
             </div>
             <div className="different-card">
-              <span className="different-icon">⚡</span>
+              <Icon name="band" className="about__icon" />
               <p>Built by someone <strong>actually in the pit</strong>, not a corporate boardroom.</p>
             </div>
           </div>
